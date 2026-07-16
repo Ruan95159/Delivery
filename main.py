@@ -1,4 +1,5 @@
 import os
+import mimetypes
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -6,6 +7,10 @@ from fastapi.responses import FileResponse
 from database import engine, Base
 from routers import auth, shops, orders, admin
 import models
+
+# Force add standard MIME types to prevent text/plain issues on Linux hosts
+mimetypes.add_type("text/css", ".css")
+mimetypes.add_type("application/javascript", ".js")
 
 # Automatically create all tables if they don't exist yet
 Base.metadata.create_all(bind=engine)
